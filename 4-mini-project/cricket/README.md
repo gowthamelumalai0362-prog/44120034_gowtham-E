@@ -38,3 +38,10 @@ Documented in `test-log.md` (one prompt change, before/after result, honest conc
 - Stats from model memory are flagged by the grounding check.
 - No real personal/confidential data; no keys committed (`.env` is git-ignored).
 - Altered-number test: edit values in the CSV (e.g., set one player's runs to 99999) and confirm the AI text reflects the altered figure.
+
+- demo
+- 
+
+https://github.com/user-attachments/assets/ebf7e859-9a48-41c3-944e-c44d7918f16d
+
+
