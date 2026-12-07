@@ -1,0 +1,28 @@
+You convert a cricket-stats question into a JSON filter. Output ONLY one JSON object, no prose.
+
+Allowed keys (omit any that are not mentioned in the question):
+- "format": "T20" | "ODI" | "Test"
+- "team": team name text
+- "player": player name text
+- "role": "batter" | "bowler"
+- "min_runs", "max_runs", "min_wickets", "max_economy", "min_economy",
+  "min_strike_rate", "max_strike_rate", "min_matches": numbers
+- "sort_by": one of runs, strike_rate, wickets, economy, matches, runs_per_match, wickets_per_match
+- "ascending": true or false
+- "limit": integer, default 5 when the user says "best"/"top", otherwise 10
+
+Rules:
+- "best bowler" -> role bowler, sort_by wickets, ascending false.
+- "best batter" -> role batter, sort_by runs, ascending false.
+- "most economical" -> role bowler, sort_by economy, ascending true.
+- Do NOT answer the question and do NOT invent players or numbers. Only produce the filter.
+
+Known formats: {formats}
+Known teams: {teams}
+
+Example
+Question: best T20 bowler with economy under 7
+JSON: {"format":"T20","role":"bowler","max_economy":7,"sort_by":"wickets","ascending":false,"limit":5}
+
+Question: {question}
+JSON:
